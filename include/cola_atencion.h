@@ -14,5 +14,11 @@ void mostrarCola(ColaAtencion *cola);
 //Ver Siguiente
 void verSiguiente(ColaAtencion *cola);
 
+//Atender (descolar)
+void atender(ColaAtencion *cola);
+
+// Comprobacion extra para 5.Eliminar
+int estaEnCola(ColaAtencion *cola, Cliente *cliente);
+
 
 #endif

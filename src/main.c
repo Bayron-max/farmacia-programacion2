@@ -17,6 +17,9 @@ int main(){
     ColaAtencion cola = {0, NULL, NULL};
     char fecha[11];
 
+    //case: 8
+    int respuesta;
+
     do{
         //printf(".\n");
         printf("FarmaU\n");
@@ -27,8 +30,7 @@ int main(){
         printf("5. Eliminar\n");
         printf("6. Encolar\n");
         printf("7. Mostrar cola\n");
-        printf("8. Ver siguiente\n");
-        printf("9. Atender\n");
+        printf("8. Ver siguiente y Atender\n");
         printf("0. Salir\n");
 
         printf("Ingrese la opcion: \n");
@@ -104,17 +106,29 @@ int main(){
                 clean();
             break;
 
-            // Eliminar clientes
+            // Eliminar clientes y Comprueba si el cliente esta en espera 
             case 5:
+
                 printf("Eliminar\n");
                 printf("Ingrese la cedula: ");
                 scanf(" %10s", cedula);
 
-                if(buscarCliente(raiz, cedula) == NULL){
+                //1. Busca al cliente
+                encontrado = buscarCliente(raiz, cedula);
+
+                if(encontrado == NULL){
                     printf("Cliente no encontrado\n");
                     pausa();
                     clean();
-                }else{
+                }
+                //2. No se elimina si esta esperando en la cola
+                else if(estaEnCola(&cola, encontrado) == 1){
+                    printf("No se puede eliminar, esta en la cola de atencion\n");
+                    pausa();
+                    clean(); 
+                }
+                //3. Si fue encontrado y ya NO esta en la cola se puede eliminar del ABB
+                else{
                     raiz = eliminarCliente(raiz, cedula);
                     clean();
                     printf("Eliminado correctamente.\n\n");
@@ -147,15 +161,35 @@ int main(){
                 clean();
             break;
 
-            // Ver siguiente
+            // Ver siguiente y atender (descolar)
             case 8:
                 verSiguiente(&cola);
+
+                if(cola.inicio != NULL){
+
+                    // repite hasta que ingrese 1 o 0
+                    do{
+                        printf("Desea atenderlo? 1.Si | 0.No: ");
+                        if(scanf(" %d", &respuesta) != 1){
+                            scanf("%*[^\n]");   // bota las letras
+                            respuesta = -1;
+                        }
+
+                        if(respuesta != 0 && respuesta != 1){
+                            printf("Opcion no valida.\n");
+                        }
+                    }while(respuesta != 0 && respuesta != 1);
+
+                    if(respuesta == 1){
+                        printf("Cliente con turno %d fue atendido correctamente.\n\n", cola.inicio->num);
+                        atender(&cola);
+                    }else{
+                        printf("Regresando al menu...\n\n");
+                    }
+                }
+
                 pausa();
                 clean();
-            break;
-
-            // Atender
-            case 9:
             break;
 
             case 0:
