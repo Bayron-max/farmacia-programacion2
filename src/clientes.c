@@ -1,0 +1,224 @@
+#include <stdio.h>     
+#include <stdlib.h>     
+#include <string.h>     // strcpy(,) | strcmp(a, b): da negativo si a es menor, positivo si es mayor y 0 si son iguales.
+
+#include "../include/clientes.h"
+#include "../include/utils.h"    //clean, pausa
+
+Cliente *crearCliente(char cedula[], char nombre[], char direccion[], char telefono[], char correo[]){
+
+    //1. Pedir memoria malloc
+    Cliente *nuevo = malloc(sizeof(Cliente));
+
+    if(nuevo == NULL){
+        printf("Error al asignar memoria\n");
+        return NULL;
+    }
+
+    //2. Usamos strcpy para copiar cada dato
+    strcpy(nuevo->cedula, cedula);
+    strcpy(nuevo->nombre, nombre);
+    strcpy(nuevo->direccion, direccion);
+    strcpy(nuevo->telefono, telefono);
+    strcpy(nuevo->correo, correo);
+
+    //3. Estado (Por defecto sera 1 = activo)
+    nuevo->estado = 1;
+
+    //4.Nodos  
+    nuevo->izq = NULL;
+    nuevo->der = NULL;
+
+    return nuevo;
+}
+
+// raiz es el primer cliente que se inserta en el arbol
+Cliente *insertarCliente(Cliente *raiz, Cliente *nuevo){
+
+    // 1. Si el arbol esta vacio, nuevo pasa a ser la raiz
+    if(raiz == NULL){
+        return nuevo; 
+    }
+
+    //2. Si cedula es menor, va a la izq
+    if(strcmp(nuevo->cedula, raiz->cedula) < 0){
+        raiz->izq = insertarCliente(raiz->izq, nuevo);
+    }
+    //3. Si cedula es mayor, va a la der
+    else if(strcmp(nuevo->cedula, raiz->cedula) > 0){
+        raiz->der = insertarCliente(raiz->der, nuevo);
+    }
+
+    //4. Si son iguales, liberar nuevo con free
+    else{
+        printf("\nEl usuario ya existe\n");
+        free(nuevo);
+        pausa();
+    }
+
+    return raiz;
+}
+
+// Mostar con In-Orden
+void mostrarClientes(Cliente *raiz){
+
+    //1. Si no hay nodo, regresa
+    if(raiz == NULL){
+        return;
+    }
+
+    //2. Llamar a mostrarClientes con el hijo izq
+    mostrarClientes(raiz->izq);
+
+    // imprimir el nodo actual
+    printf("Cedula: %s  |  Nombre: %s\n", raiz->cedula, raiz->nombre);
+
+    //3. Llamar a mostrarClientes con el hijo der
+    mostrarClientes(raiz->der);
+}
+
+// Registrar cliente
+Cliente *registrarCliente(Cliente *raiz){
+
+    char cedula[11];       
+    char nombre[100];      
+    char direccion[100];
+    char telefono[11];    
+    char correo[60];
+    
+    //1. Pedir datos
+    printf("Cedula: ");
+    scanf(" %10s", cedula);
+
+    printf("Nombre: ");
+    scanf(" %99[^\n]", nombre);
+
+    printf("Direccion: ");
+    scanf(" %99[^\n]", direccion);
+
+    printf("Telefono: ");
+    scanf(" %10s", telefono);
+    
+    printf("Correo: ");
+    scanf(" %59s", correo);
+
+    //2. Crear el nodo
+    Cliente *nuevo = crearCliente(cedula, nombre, direccion, telefono, correo);
+
+    //3. Insertar el nodo
+    if(nuevo == NULL){
+        printf("No se pudo insertar\n");
+        return raiz;
+    }else{
+        raiz = insertarCliente(raiz, nuevo);
+    }
+    
+    return raiz;
+}
+
+// Buscar cliente
+Cliente *buscarCliente(Cliente *raiz, char cedula[]){
+
+    //1. Si no hay nodo, regresa
+    if(raiz == NULL){
+        return NULL;
+    }
+
+    //2. Si la cedula es igual, devolver raiz
+    if(strcmp(cedula, raiz->cedula) == 0){
+        return raiz;
+    }
+    //3. Si es menor, busca a la izq
+    else if(strcmp(cedula, raiz->cedula) < 0){
+        return buscarCliente(raiz->izq, cedula);
+    }
+    //4. Si es mayor, busca a la der
+    else{
+        return buscarCliente(raiz->der, cedula);
+    }
+}
+
+// Modificar Cliente
+void modificarCliente(Cliente *raiz, char cedula[]){
+    
+    int opcion;
+
+    //1. Buscar al cliente y guardarlo
+    Cliente *encontrado = buscarCliente(raiz, cedula);
+
+    if(encontrado == NULL){
+        printf("Cliente no encontrado\n");
+        pausa();
+        return;
+    }
+
+    //2. Mini menu para elegir el dato
+    do{
+        printf("\nModificar datos de: %s\n", encontrado->nombre);
+        printf("1. Nombre\n");
+        printf("2. Direccion\n");
+        printf("3. Telefono\n");
+        printf("4. Correo\n");
+        printf("5. Estado\n");
+        printf("0. Volver\n");
+        printf("Ingrese la opcion: ");
+
+        if(scanf(" %d", &opcion) != 1){
+            scanf("%*[^\n]");
+            opcion = -1;
+        }
+
+        switch(opcion){
+            case 1:
+                printf("Nuevo nombre: ");
+                scanf(" %99[^\n]", encontrado->nombre);
+                clean();
+                printf("Nombre actualizado\n");
+            break;
+
+            case 2:
+                printf("Nueva direccion: ");
+                scanf(" %99[^\n]", encontrado->direccion);
+                clean();
+                printf("Direccion actualizada\n");
+            break;
+
+            case 3:
+                printf("Nuevo telefono: ");
+                scanf(" %10s", encontrado->telefono);
+                clean();
+                printf("Telefono actualizado\n");
+            break;
+
+            case 4:
+                printf("Nuevo correo: ");
+                scanf(" %59s", encontrado->correo);
+                clean();
+                printf("Correo actualizado\n");
+            break;
+
+            case 5:
+                if(encontrado->estado == 1){
+                    encontrado->estado = 0;
+                    clean();
+                    printf("Ahora esta Inactivo\n");
+                }else{
+                    encontrado->estado = 1;
+                    clean();
+                    printf("Ahora esta Activo\n");
+                }
+            break;
+
+            case 0:
+            break;
+
+            default:
+                printf("Opcion no valida\n");
+            break;
+        }
+    }while(opcion != 0);
+}
+
+
+
+
