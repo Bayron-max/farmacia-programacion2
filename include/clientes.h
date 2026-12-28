@@ -23,6 +23,8 @@ Cliente *buscarCliente(Cliente *raiz, char cedula[]);
 // Modificar Cliente
 void modificarCliente(Cliente *raiz, char cedula[]);
 
+// Eliminar Cliente
+Cliente *eliminarCliente(Cliente *raiz, char cedula[]);
 
 
 #endif

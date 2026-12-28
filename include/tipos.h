@@ -15,4 +15,27 @@ typedef struct Cliente{
 
 }Cliente;
 
+// Cola: el primero que entra es el primero que sale
+//Turno es cada persona de la fila (el nodo)
+typedef struct Turno{
+    int num;
+    char fecha[11];
+
+    Cliente *cliente;       // cliente que espera, no es una copia
+
+    struct Turno *sig;      // siguiente turno
+
+}Turno;
+
+//ColaAtencion es la fila: sabe quien esta al inicio y quien al final
+typedef struct ColaAtencion{
+    int numTurno;           // contador de turnos
+
+    Turno *inicio;          // primero en ser atendido
+    Turno *fin;             // ultimo en llegar
+
+}ColaAtencion;
+// Nota: esto equivale a los dos punteros globales que usabamos en el main
+
+
 #endif

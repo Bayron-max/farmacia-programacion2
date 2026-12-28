@@ -2,6 +2,7 @@
 
 #include "../include/clientes.h"
 #include "../include/utils.h"
+#include "../include/cola_atencion.h"
 
 int main(){
 
@@ -12,6 +13,10 @@ int main(){
     char cedula[11];
     Cliente *encontrado;
 
+    //case: 6
+    ColaAtencion cola = {0, NULL, NULL};
+    char fecha[11];
+
     do{
         //printf(".\n");
         printf("FarmaU\n");
@@ -19,6 +24,11 @@ int main(){
         printf("2. Mostrar\n");
         printf("3. Buscar\n");
         printf("4. Modificar\n");
+        printf("5. Eliminar\n");
+        printf("6. Encolar\n");
+        printf("7. Mostrar cola\n");
+        printf("8. Ver siguiente\n");
+        printf("9. Atender\n");
         printf("0. Salir\n");
 
         printf("Ingrese la opcion: \n");
@@ -84,12 +94,68 @@ int main(){
                 pausa();
                 clean();
             break;
-
+            
+            // Modificar clientes
             case 4:
+                printf("Modificar\n");
                 printf("Ingrese la cedula: ");
                 scanf(" %10s", cedula);
                 modificarCliente(raiz, cedula);
                 clean();
+            break;
+
+            // Eliminar clientes
+            case 5:
+                printf("Eliminar\n");
+                printf("Ingrese la cedula: ");
+                scanf(" %10s", cedula);
+
+                if(buscarCliente(raiz, cedula) == NULL){
+                    printf("Cliente no encontrado\n");
+                    pausa();
+                    clean();
+                }else{
+                    raiz = eliminarCliente(raiz, cedula);
+                    clean();
+                    printf("Eliminado correctamente.\n\n");
+                }
+            break;
+
+            // Encolar
+            case 6:
+                printf("Ingrese la cedula: ");
+                scanf(" %10s", cedula);
+                encontrado = buscarCliente(raiz, cedula);
+
+                if(encontrado == NULL){
+                    printf("Cliente no encontrado\n");
+                    pausa();
+                    clean();
+                }else{
+                    printf("Ingrese la fecha (dd/mm/aaaa): ");
+                    scanf(" %10s", fecha);
+                    encolar(&cola, encontrado, fecha);
+                    clean();
+                    printf("Agregado correctamente.\n\n");
+                }
+            break;
+
+            // Mostrar cola
+            case 7:
+                mostrarCola(&cola);
+                pausa();
+                clean();
+            break;
+
+            // Ver siguiente
+            case 8:
+                verSiguiente(&cola);
+                pausa();
+                clean();
+            break;
+
+            // Atender
+            case 9:
             break;
 
             case 0:

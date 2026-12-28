@@ -7,7 +7,7 @@
 
 Cliente *crearCliente(char cedula[], char nombre[], char direccion[], char telefono[], char correo[]){
 
-    //1. Pedir memoria malloc
+    //1. Pedir memoria con malloc
     Cliente *nuevo = malloc(sizeof(Cliente));
 
     if(nuevo == NULL){
@@ -218,6 +218,81 @@ void modificarCliente(Cliente *raiz, char cedula[]){
         }
     }while(opcion != 0);
 }
+
+// Eliminar Cliente
+Cliente *eliminarCliente(Cliente *raiz, char cedula[]){
+
+    //1. Si no hay nodo, regresa
+    if(raiz == NULL){
+        printf("Cliente no encontrado\n");
+        pausa();
+        return NULL;
+    }
+
+    // 2. si la cedula es menor, izq
+    if(strcmp(cedula, raiz->cedula) < 0){
+        raiz->izq = eliminarCliente(raiz->izq, cedula);
+    }
+    // 3. si es mayor, der
+    else if(strcmp(cedula, raiz->cedula) > 0){
+        raiz->der = eliminarCliente(raiz->der, cedula);
+    }
+    // 4. Nodo encontrado, se elimina
+    else{
+
+        //aux
+        Cliente *hijo = NULL;
+
+        // 4a. si no tiene hijo izquierdo, sube el derecho
+        if(raiz->izq == NULL){
+            hijo = raiz->der;
+            free(raiz);
+            return hijo;
+        }
+        // 4b. si no tiene hijo derecho, sube el izquierdo
+        else if(raiz->der == NULL){
+            hijo = raiz->izq;
+            free(raiz);
+            return hijo;
+        }
+        // 4c. dos hijos, sube el sucesor
+        else{
+            //aux
+            Cliente *padre = raiz;
+            Cliente *sucesor = raiz->der;
+
+            // buscar el menor del lado derecho
+            while(sucesor->izq != NULL){
+                padre = sucesor;
+                sucesor = sucesor->izq;
+            }
+
+            // si no es hijo directo, sacarlo de su lugar
+            if(padre != raiz){
+                padre->izq = sucesor->der;
+                sucesor->der = raiz->der;
+            }
+
+            sucesor->izq = raiz->izq;
+            free(raiz);
+            return sucesor;
+        }
+    }
+
+    return raiz;
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
