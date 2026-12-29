@@ -86,10 +86,19 @@ Cliente *registrarCliente(Cliente *raiz){
     char telefono[11];    
     char correo[60];
     
-    //1. Pedir datos
+    //1. Pedir primero la cedula
     printf("Cedula: ");
     scanf(" %10s", cedula);
 
+    //2. Si ya existe, avisar y salir sin pedir lo demas
+    if(buscarCliente(raiz, cedula) != NULL){
+        printf("El cliente ya existe\n");
+        pausa();
+        clean();
+        return raiz;
+    }
+
+    //3. Pedir los demas datos
     printf("Nombre: ");
     scanf(" %99[^\n]", nombre);
 
@@ -102,15 +111,19 @@ Cliente *registrarCliente(Cliente *raiz){
     printf("Correo: ");
     scanf(" %59s", correo);
 
-    //2. Crear el nodo
+    //4. Crear el nodo
     Cliente *nuevo = crearCliente(cedula, nombre, direccion, telefono, correo);
 
-    //3. Insertar el nodo
+    //5. Insertar el nodo
     if(nuevo == NULL){
         printf("No se pudo insertar\n");
+        pausa();
+        clean();
         return raiz;
     }else{
         raiz = insertarCliente(raiz, nuevo);
+        clean();
+        printf("Se registro correctamente.\n\n");
     }
     
     return raiz;

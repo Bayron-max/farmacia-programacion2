@@ -37,5 +37,24 @@ typedef struct ColaAtencion{
 }ColaAtencion;
 // Nota: esto equivale a los dos punteros globales que usabamos en el main
 
+/*================================================================================*/
+
+// Medicamento: cada nodo del ABB, ordenado por codigo
+typedef struct Medicamento{
+    char codigo[10];
+    char nombre[100];
+    char principio[100];    // principio activo
+    char presentacion[50];
+    float precio;
+    int stockMinimo;        // para avisar cuando queda poco
+    int estado;             // 1:activo | 0:inactivo
+
+    struct Lote *lotes;         // lista de lotes, se define despues
+
+    struct Medicamento *izq;    // hijo con codigo menor
+    struct Medicamento *der;    // hijo con codigo mayor
+
+}Medicamento;
+
 
 #endif
