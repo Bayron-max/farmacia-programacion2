@@ -698,6 +698,12 @@ void menuReportes(Medicamento *raizMedicamento, ListaVentas *ventas){
                 printf("Ingresos hasta (dd/mm/aaaa): ");
                 leerFecha(hasta);
 
+                // la fecha final no puede ser anterior a la inicial
+                while(fechaADias(hasta) < fechaADias(desde)){
+                    printf("Debe ser %s o posterior: ", desde);
+                    leerFecha(hasta);
+                }
+
                 generarReportes(raizMedicamento, ventas, hoy, desde, hasta);
                 pausa();
                 clean();

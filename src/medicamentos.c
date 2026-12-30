@@ -115,10 +115,10 @@ Medicamento *registrarMedicamento(Medicamento *raiz){
     scanf(" %49[^\n]", presentacion);
 
     printf("Precio unitario: ");
-    scanf(" %f", &precio);
+    precio = leerPrecio();
 
     printf("Stock minimo: ");
-    scanf(" %d", &stockMinimo);
+    stockMinimo = leerEntero(0);
 
     //4. Crear el nodo
     Medicamento *nuevo = crearMedicamento(codigo, nombre, principio, presentacion, precio, stockMinimo);
@@ -215,14 +215,14 @@ void modificarMedicamento(Medicamento *raiz, char codigo[]){
 
             case 4:
                 printf("Nuevo precio: ");
-                scanf(" %f", &encontrado->precio);
+                encontrado->precio = leerPrecio();
                 clean();
                 printf("Precio actualizado\n");
             break;
 
             case 5:
                 printf("Nuevo stock minimo: ");
-                scanf(" %d", &encontrado->stockMinimo);
+                encontrado->stockMinimo = leerEntero(0);
                 clean();
                 printf("Stock minimo actualizado\n");
             break;

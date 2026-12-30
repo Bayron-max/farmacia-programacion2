@@ -15,5 +15,18 @@ void leerFecha(char fecha[]);
 
 int fechaADias(char fecha[]);
 
+int soloNumeros(char texto[]);
+
+void leerCedula(char cedula[]);
+
+void leerTelefono(char telefono[]);
+
+int validarCorreo(char correo[]);
+
+void leerCorreo(char correo[]);
+
+int leerEntero(int minimo);
+
+float leerPrecio();
 
 #endif

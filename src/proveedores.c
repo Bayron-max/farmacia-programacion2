@@ -55,7 +55,15 @@ Proveedor *registrarProveedor(Proveedor *lista){
     char correo[60];
 
     printf("RUC: ");
-    scanf(" %13s", ruc);
+    char texto[50];
+    scanf(" %49[^\n]", texto);
+
+    // el ruc tiene 13 numeros
+    while(strlen(texto) != 13 || soloNumeros(texto) == 0){
+        printf("RUC no valido, son 13 numeros: ");
+        scanf(" %49[^\n]", texto);
+    }
+    strcpy(ruc, texto);
 
     // el RUC no se puede repetir
     if(buscarProveedor(lista, ruc) != NULL){
@@ -69,10 +77,10 @@ Proveedor *registrarProveedor(Proveedor *lista){
     scanf(" %99[^\n]", nombre);
 
     printf("Telefono: ");
-    scanf(" %10s", telefono);
+    leerTelefono(telefono);
 
     printf("Correo: ");
-    scanf(" %59s", correo);
+    leerCorreo(correo);
 
     Proveedor *nuevo = crearProveedor(ruc, nombre, telefono, correo);
 

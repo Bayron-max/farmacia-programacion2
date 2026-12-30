@@ -111,7 +111,7 @@ void registrarLote(Medicamento *raiz, char codigoMedicamento[], Proveedor *lista
     leerFecha(caducidad);
 
     printf("Cantidad: ");
-    scanf(" %d", &cantidad);
+    cantidad = leerEntero(1);
 
     //5. Crear e insertar en la lista del medicamento
     Lote *nuevo = crearLote(codigo, caducidad, cantidad, proveedor);

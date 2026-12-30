@@ -114,4 +114,111 @@ int fechaADias(char fecha[]){
     return total + dia;
 }
 
+// 1 si todo el texto son numeros, 0 si no
+int soloNumeros(char texto[]){
+
+    int largo = strlen(texto);
+
+    if(largo == 0){
+        return 0;
+    }
+
+    for(int i = 0; i < largo; i++){
+        if(texto[i] < '0' || texto[i] > '9'){
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
+// la cedula tiene 10 numeros
+void leerCedula(char cedula[]){
+
+    char texto[50];
+
+    scanf(" %49[^\n]", texto);
+
+    while(strlen(texto) != 10 || soloNumeros(texto) == 0){
+        printf("Cedula no valida, son 10 numeros: ");
+        scanf(" %49[^\n]", texto);
+    }
+
+    strcpy(cedula, texto);
+}
+
+// el telefono tiene de 7 a 10 numeros
+void leerTelefono(char telefono[]){
+
+    char texto[50];
+
+    scanf(" %49[^\n]", texto);
+
+    while(strlen(texto) < 7 || strlen(texto) > 10 || soloNumeros(texto) == 0){
+        printf("Telefono no valido, de 7 a 10 numeros: ");
+        scanf(" %49[^\n]", texto);
+    }
+
+    strcpy(telefono, texto);
+}
+
+// el correo lleva texto, @ y un punto despues, sin espacios
+int validarCorreo(char correo[]){
+
+    char *arroba = strchr(correo, '@');     // donde esta la @
+
+    if(arroba == NULL || arroba == correo){
+        return 0;
+    }
+
+    if(strchr(arroba, '.') == NULL || strchr(correo, ' ') != NULL){
+        return 0;
+    }
+
+    return 1;
+}
+
+void leerCorreo(char correo[]){
+
+    char texto[60];
+
+    scanf(" %59[^\n]", texto);
+
+    while(validarCorreo(texto) == 0){
+        printf("Correo no valido, ejemplo nombre@mail.com: ");
+        scanf(" %59[^\n]", texto);
+    }
+
+    strcpy(correo, texto);
+}
+
+// lee un entero que no sea menor al minimo
+int leerEntero(int minimo){
+
+    int numero;
+
+    while(scanf(" %d", &numero) != 1 || numero < minimo){
+        scanf("%*[^\n]");       // bota lo que se escribio mal
+        printf("Dato no valido, ingrese %d o mas: ", minimo);
+    }
+    scanf("%*[^\n]");
+
+    return numero;
+}
+
+// lee un precio mayor a 0
+float leerPrecio(){
+
+    float precio;
+
+    while(scanf(" %f", &precio) != 1 || precio <= 0){
+        scanf("%*[^\n]");
+        printf("Precio no valido, ejemplo 0.25: ");
+    }
+    scanf("%*[^\n]");
+
+    return precio;
+}
+
+
 
