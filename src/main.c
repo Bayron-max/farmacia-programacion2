@@ -2,6 +2,7 @@
 
 #include "../include/utils.h"
 #include "../include/menus.h"
+#include "../include/datos.h"
 
 int main(){
 
@@ -9,9 +10,16 @@ int main(){
     Cliente *raiz = NULL;
     Medicamento *raizMedicamento = NULL;
     ColaAtencion cola = {0, NULL, NULL};
+    Proveedor *listaProveedores = NULL;
 
     int opcion;
 
+    // cargar los datos al iniciar
+    listaProveedores = cargarProveedores(listaProveedores);
+    raizMedicamento = cargarMedicamentos(raizMedicamento);
+    cargarLotes(raizMedicamento, listaProveedores);
+    raiz = cargarClientes(raiz);
+    
     do{
         printf("FarmaU\n");
         printf("1. Clientes\n");
@@ -19,6 +27,7 @@ int main(){
         printf("3. Atencion al cliente\n");
         printf("4. Ventas y reservas\n");
         printf("5. Reportes\n");
+        printf("6. Proveedores\n");
         printf("0. Salir\n");
         printf("Ingrese la opcion: ");
 
@@ -35,7 +44,7 @@ int main(){
             break;
 
             case 2:
-                raizMedicamento = menuMedicamentos(raizMedicamento);
+                raizMedicamento = menuMedicamentos(raizMedicamento, listaProveedores);
             break;
 
             case 3:
@@ -44,10 +53,16 @@ int main(){
 
             // se haran mas adelante
             case 4:
+            break;
+
             case 5:
                 printf("En construccion\n");
                 pausa();
                 clean();
+            break;
+
+            case 6:
+                listaProveedores = menuProveedores(listaProveedores);
             break;
 
             case 0:

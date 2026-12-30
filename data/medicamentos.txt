@@ -1,0 +1,6 @@
+# codigo;nombre;principio;presentacion;precio;stockMinimo
+M30;Ibuprofeno;Ibuprofeno;Tabletas 400mg;0.20;30
+M10;Paracetamol;Paracetamol;Tabletas 500mg;0.10;50
+M50;Amoxidal;Amoxicilina;Capsulas 500mg;0.35;20
+M20;Loratadina;Loratadina;Tabletas 10mg;0.15;15
+M40;Omeprazol;Omeprazol;Capsulas 20mg;0.25;25

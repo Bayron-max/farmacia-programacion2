@@ -93,10 +93,14 @@ void mostrarProveedores(Proveedor *lista){
         return;
     }
 
+    printf("%-15s %-30s %-12s %s\n", "RUC", "Nombre", "Telefono", "Correo");
+    printf("--------------------------------------------------------------------------------\n");
+
     Proveedor *actual = lista;
 
     while(actual != NULL){
-        printf("RUC: %s  |  %s  |  Tel: %s  |  %s\n", actual->ruc, actual->nombre, actual->telefono, actual->correo);
+        // %-30.30s: ocupa 30 y corta si el nombre es mas largo
+        printf("%-15s %-30.30s %-12s %s\n", actual->ruc, actual->nombre, actual->telefono, actual->correo);
         actual = actual->sig;
     }
 }

@@ -4,6 +4,7 @@
 
 #include "../include/medicamentos.h"
 #include "../include/utils.h"
+#include "../include/lotes.h"
 
 Medicamento *crearMedicamento(char codigo[], char nombre[], char principio[], char presentacion[], float precio, int stockMinimo){
 
@@ -57,29 +58,28 @@ Medicamento *insertarMedicamento(Medicamento *raiz, Medicamento *nuevo){
     return raiz;
 }
 
-// inorden: salen ordenados por codigo
+// Inorden: salen ordenados por codigo
 void mostrarMedicamentos(Medicamento *raiz){
-    
+
     //1. Si no hay nodo, regresa
     if(raiz == NULL){
         return;
     }
-    
-    //2. Llamar a mostrarClientes con el hijo izq
+
+    //2. Llamar con el hijo izq
     mostrarMedicamentos(raiz->izq);
 
-    printf("Codigo: %s  |  Nombre: %s  |  Precio: %.2f", raiz->codigo, raiz->nombre, raiz->precio);
+    // Imprimir
+    printf("%-8s %-25.25s %-8.2f %-7d ", raiz->codigo, raiz->nombre, raiz->precio, calcularStock(raiz->lotes));
 
-    // estado guarda 1 o 0, aqui se muestra como texto
     if(raiz->estado == 1){
-        printf("  |  Activo\n");
+        printf("Activo\n");
     }else{
-        printf("  |  Inactivo\n");
+        printf("Inactivo\n");
     }
 
-    //3. Llamar a mostrarClientes con el hijo der
+    //4. Llamar con el hijo der
     mostrarMedicamentos(raiz->der);
-    
 }
 
 // Registrar medicamento

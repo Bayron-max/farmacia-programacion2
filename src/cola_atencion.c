@@ -37,7 +37,9 @@ void encolar(ColaAtencion *cola, Cliente *cliente, char fecha[]){
     }
 }
 
+// Mostrar la cola, del primero al ultimo
 void mostrarCola(ColaAtencion *cola){
+
     Turno *actual = cola->inicio;
 
     // si la cola esta vacia
@@ -46,12 +48,16 @@ void mostrarCola(ColaAtencion *cola){
         return;
     }
 
+    printf("Cola de atencion (FIFO): arriba se atiende primero\n\n");
+    printf("%-7s %-30s %s\n", "Turno", "Cliente", "Fecha");
+    printf("------------------------------------------------\n");
+
+    // de inicio a fin, una fila por turno
     // de inicio a fin: [primero] -> [segundo] -> NULL
     while(actual != NULL){
-        printf("[Turno %d: %s, %s] -> ", actual->num, actual->cliente->nombre, actual->fecha);
+        printf("%-7d %-30.30s %s\n", actual->num, actual->cliente->nombre, actual->fecha);
         actual = actual->sig;
     }
-    printf("NULL\n");
 }
 
 void verSiguiente(ColaAtencion *cola){

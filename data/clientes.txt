@@ -1,0 +1,6 @@
+# cedula;nombre;direccion;telefono;correo
+0105000003;Carlos Mendez;Av. Loja 3-45;0991111111;carlos@gmail.com
+0105000001;Ana Torres;Calle Larga 5-20;0992222222;ana@gmail.com
+0105000005;Maria Lopez;Av. Solano 2-10;0993333333;maria@gmail.com
+0105000002;Juan Perez;Gran Colombia 8-15;0994444444;juan@gmail.com
+0105000004;Lucia Vera;Av. Americas 1-30;0995555555;lucia@gmail.com

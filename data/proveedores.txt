@@ -1,0 +1,4 @@
+# ruc;nombre;telefono;correo
+0190000000001;Distribuidora Sur;0999999999;ventas@sur.com
+0190000000002;Farma Andina;0988888888;info@andina.com
+0190000000003;Medicamentos del Austro;0977777777;pedidos@austro.com

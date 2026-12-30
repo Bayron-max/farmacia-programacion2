@@ -5,6 +5,8 @@
 #include "../include/clientes.h"
 #include "../include/cola_atencion.h"
 #include "../include/medicamentos.h"
+#include "../include/proveedores.h"
+#include "../include/lotes.h"
 
 // Submenu de clientes
 Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola){
@@ -45,6 +47,8 @@ Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola){
                 if(raiz == NULL){
                     printf("No hay clientes\n");
                 }else{
+                    printf("%-12s %-30s %-12s %s\n", "Cedula", "Nombre", "Telefono", "Estado");
+                    printf("----------------------------------------------------------------\n");
                     mostrarClientes(raiz);
                 }
                 pausa();
@@ -130,11 +134,11 @@ Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola){
 }
 
 // Submenu de medicamentos
-Medicamento *menuMedicamentos(Medicamento *raiz){
+Medicamento *menuMedicamentos(Medicamento *raiz, Proveedor *listaProveedores){
 
     int opcion;
 
-    //case: 3 y 5
+    //case: 3, 5, 6 y 7
     char codigo[10];
     Medicamento *encontrado;
 
@@ -145,6 +149,8 @@ Medicamento *menuMedicamentos(Medicamento *raiz){
         printf("3. Buscar\n");
         printf("4. Modificar\n");
         printf("5. Eliminar\n");
+        printf("6. Registrar lote\n");
+        printf("7. Ver lotes\n");
         printf("0. Volver\n");
         printf("Ingrese la opcion: ");
 
@@ -165,9 +171,12 @@ Medicamento *menuMedicamentos(Medicamento *raiz){
 
             // Mostrar medicamentos
             case 2:
+            
                 if(raiz == NULL){
                     printf("No hay medicamentos\n");
                 }else{
+                    printf("%-8s %-25s %-8s %-7s %s\n", "Codigo", "Nombre", "Precio", "Stock", "Estado");
+                    printf("----------------------------------------------------------------\n");
                     mostrarMedicamentos(raiz);
                 }
                 pausa();
@@ -186,6 +195,7 @@ Medicamento *menuMedicamentos(Medicamento *raiz){
                     printf("\nMedicamento no encontrado\n");
                 }else{
                     mostrarDatosMedicamento(encontrado);
+                    printf("Stock: %d\n", calcularStock(encontrado->lotes));
                 }
 
                 pausa();
@@ -228,6 +238,33 @@ Medicamento *menuMedicamentos(Medicamento *raiz){
                     clean();
                     printf("Eliminado correctamente.\n\n");
                 }
+            break;
+
+            // Registrar lote
+            case 6:
+                printf("Registrar lote\n");
+                printf("Ingrese el codigo del medicamento: ");
+                scanf(" %9s", codigo);
+                registrarLote(raiz, codigo, listaProveedores);
+            break;
+
+            // Ver lotes de un medicamento
+            case 7:
+                printf("Lotes\n");
+                printf("Ingrese el codigo del medicamento: ");
+                scanf(" %9s", codigo);
+
+                encontrado = buscarMedicamento(raiz, codigo);
+
+                if(encontrado == NULL){
+                    printf("Medicamento no encontrado\n");
+                }else{
+                    printf("Medicamento: %s  |  Stock: %d\n", encontrado->nombre, calcularStock(encontrado->lotes));
+                    mostrarLotes(encontrado->lotes);
+                }
+
+                pausa();
+                clean();
             break;
 
             case 0:
@@ -337,6 +374,79 @@ void menuAtencion(ColaAtencion *cola, Cliente *raiz){
             break;
         }
     }while(opcion != 0);
+}
+
+// Submenu de proveedores
+Proveedor *menuProveedores(Proveedor *lista){
+
+    int opcion;
+
+    //case: 3
+    char ruc[14];
+    Proveedor *encontrado;
+
+    do{
+        printf("Proveedores\n");
+        printf("1. Registrar\n");
+        printf("2. Mostrar\n");
+        printf("3. Buscar\n");
+        printf("0. Volver\n");
+        printf("Ingrese la opcion: ");
+
+        if(scanf(" %d", &opcion) != 1){
+            scanf("%*[^\n]");
+            opcion = -1;
+        }
+
+        clean();
+
+        switch(opcion){
+
+            // Registrar proveedor
+            case 1:
+                printf("Registrar\n");
+                lista = registrarProveedor(lista);
+            break;
+
+            // Mostrar proveedores
+            case 2:
+                mostrarProveedores(lista);
+                pausa();
+                clean();
+            break;
+
+            // Buscar proveedor
+            case 3:
+                printf("Buscar\n");
+                printf("Ingrese el RUC: ");
+                scanf(" %13s", ruc);
+
+                encontrado = buscarProveedor(lista, ruc);
+
+                if(encontrado == NULL){
+                    printf("\nProveedor no encontrado\n");
+                }else{
+                    printf("\nDatos\n");
+                    printf("RUC: %s\n", encontrado->ruc);
+                    printf("Nombre: %s\n", encontrado->nombre);
+                    printf("Telefono: %s\n", encontrado->telefono);
+                    printf("Correo: %s\n", encontrado->correo);
+                }
+
+                pausa();
+                clean();
+            break;
+
+            case 0:
+            break;
+
+            default:
+                printf("Opcion no valida, intente otra vez.\n\n");
+            break;
+        }
+    }while(opcion != 0);
+
+    return lista;
 }
 
 

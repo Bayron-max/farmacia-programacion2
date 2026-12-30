@@ -68,4 +68,53 @@ typedef struct Proveedor{
 
 }Proveedor;
 
+// Lote: nodo de la lista de cada medicamento
+// medicamento->lotes -> [vence primero] -> [vence despues] -> NULL
+typedef struct Lote{
+    char codigo[10];
+    char caducidad[11];     // dd/mm/aaaa
+    int cantidad;           // unidades disponibles
+
+    Proveedor *proveedor;   // apunta al proveedor, no es una copia
+
+    struct Lote *sig;
+
+}Lote;
+
+/*================================================================================*/
+
+// Venta: nodo de la lista de ventas
+typedef struct Venta{
+    int num;
+    char fecha[11];
+    float total;
+
+    Cliente *cliente;           // quien compro, no es una copia
+    struct DetalleVenta *detalles;     // inicio de su lista de detalles
+
+    struct Venta *sig;
+
+}Venta;
+
+// DetalleVenta: cada linea de una venta
+// si la cantidad sale de dos lotes, se crean dos detalles
+typedef struct DetalleVenta{
+    Medicamento *medicamento;   // apunta al nodo del ABB
+    Lote *lote;                 // de que lote salio
+    int cantidad;
+    float precioUnitario;       // precio al momento de vender
+
+    struct DetalleVenta *sig;
+
+}DetalleVenta;
+
+// ListaVentas: igual que ColaAtencion, guarda contador, inicio y fin
+typedef struct ListaVentas{
+    int numVenta;               // contador de ventas
+
+    Venta *inicio;
+    Venta *fin;
+
+}ListaVentas;
+
 #endif

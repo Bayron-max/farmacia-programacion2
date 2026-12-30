@@ -67,13 +67,19 @@ void mostrarClientes(Cliente *raiz){
         return;
     }
 
-    //2. Llamar a mostrarClientes con el hijo izq
+    //2. Llamar con el hijo izq
     mostrarClientes(raiz->izq);
 
-    // imprimir el nodo actual
-    printf("Cedula: %s  |  Nombre: %s\n", raiz->cedula, raiz->nombre);
+    //3. Imprimir la fila
+    printf("%-12s %-30.30s %-12s ", raiz->cedula, raiz->nombre, raiz->telefono);
 
-    //3. Llamar a mostrarClientes con el hijo der
+    if(raiz->estado == 1){
+        printf("Activo\n");
+    }else{
+        printf("Inactivo\n");
+    }
+
+    //4. Llamar con el hijo der
     mostrarClientes(raiz->der);
 }
 

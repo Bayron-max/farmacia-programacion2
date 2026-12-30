@@ -7,8 +7,11 @@
 
 Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola);
 
-Medicamento *menuMedicamentos(Medicamento *raiz);
+Medicamento *menuMedicamentos(Medicamento *raiz, Proveedor *listaProveedores);
 
 void menuAtencion(ColaAtencion *cola, Cliente *raiz);
+
+Proveedor *menuProveedores(Proveedor *lista);
+
 
 #endif
