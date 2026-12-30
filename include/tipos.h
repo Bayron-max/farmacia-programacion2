@@ -56,5 +56,16 @@ typedef struct Medicamento{
 
 }Medicamento;
 
+// Proveedor: nodo de la lista simple de proveedores
+//listaProveedores -> [RUC | nombre] -> [RUC | nombre] -> NULL
+typedef struct Proveedor{
+    char ruc[14];           // 13 digitos, identificador unico
+    char nombre[100];       // nombre o razon social
+    char telefono[11];
+    char correo[60];
+
+    struct Proveedor *sig;  // siguiente proveedor
+
+}Proveedor;
 
 #endif
