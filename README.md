@@ -1,268 +1,163 @@
-<div align="center">
+# FarmaU
+## Sistema de Gestión de Farmacia
 
-# 💊 FarmaU
-### Sistema de Gestión de Farmacia
+Universidad de Cuenca  
+Asignatura: Programación II
 
-**Universidad de Cuenca · Programación II**
+FarmaU es un sistema de consola desarrollado en lenguaje C para apoyar la gestión de una farmacia. Permite administrar clientes, medicamentos, inventario, ventas, reservas y proveedores mediante estructuras de datos dinámicas.
 
-[![Lenguaje](https://img.shields.io/badge/Lenguaje-C-blue.svg)](https://en.wikipedia.org/wiki/C_(programming_language))
-[![Proyecto](https://img.shields.io/badge/Proyecto-Académico-purple.svg)](https://github.com/Bayron-max/farmacia-programacion2)
-[![Plataforma](https://img.shields.io/badge/Plataforma-Windows-blue.svg)](https://www.microsoft.com/windows)
+## Tabla de contenidos
 
-Sistema de gestión de farmacia desarrollado en lenguaje C, orientado a la administración de clientes, medicamentos, inventario, ventas, reservas y proveedores mediante estructuras de datos dinámicas y persistencia en archivos de texto.
-
-</div>
-
----
-
-## 📑 Tabla de Contenidos
-
-- [📌 Descripción del Proyecto](#-descripción-del-proyecto)
-- [🎯 Objetivos](#-objetivos)
-- [👥 Integrantes](#-integrantes)
-- [⚙️ Funcionalidades](#️-funcionalidades)
-- [🧠 Estructuras de Datos](#-estructuras-de-datos)
-- [🗂️ Organización del Proyecto](#️-organización-del-proyecto)
-- [💾 Gestión de Datos](#-gestión-de-datos)
-- [📊 Reportes](#-reportes)
-- [🚀 Compilación y Ejecución](#-compilación-y-ejecución)
-- [🛠️ Tecnologías Utilizadas](#️-tecnologías-utilizadas)
-- [📚 Contexto Académico](#-contexto-académico)
+- [Descripción del proyecto](#descripción-del-proyecto)
+- [Objetivos](#objetivos)
+- [Integrantes](#integrantes)
+- [Funcionalidades](#funcionalidades)
+- [Estructuras de datos](#estructuras-de-datos)
+- [Organización del proyecto](#organización-del-proyecto)
+- [Gestión de datos](#gestión-de-datos)
+- [Reportes](#reportes)
+- [Compilación y ejecución](#compilación-y-ejecución)
+- [Tecnologías utilizadas](#tecnologías-utilizadas)
+- [Contexto académico](#contexto-académico)
 
 ---
 
-## 📌 Descripción del Proyecto
+## Descripción del proyecto
 
-**FarmaU** es una aplicación de consola desarrollada en lenguaje C para gestionar las operaciones principales de una farmacia.
+FarmaU es una aplicación de consola que permite administrar las operaciones principales de una farmacia. El programa organiza la información de clientes, medicamentos, lotes, proveedores, ventas y reservas.
 
-El sistema permite administrar clientes y medicamentos, controlar el inventario mediante lotes, registrar ventas, gestionar reservas y mantener información de proveedores.
+El proyecto utiliza estructuras de datos dinámicas y archivos de texto para cargar información y generar reportes.
 
-El proyecto implementa diferentes estructuras de datos dinámicas, permitiendo organizar y manipular la información de forma eficiente. Además, utiliza archivos de texto `.txt` para cargar y almacenar información, así como para generar reportes de las operaciones realizadas.
+## Objetivos
 
----
+### Objetivo general
 
-## 🎯 Objetivos
+Desarrollar un sistema de gestión de farmacia en lenguaje C que permita administrar de forma organizada la información y las operaciones principales del establecimiento.
 
-### Objetivo General
+### Objetivos específicos
 
-Desarrollar un sistema de gestión de farmacia utilizando el lenguaje C y estructuras de datos dinámicas, que permita administrar de manera organizada los procesos relacionados con clientes, medicamentos, inventario, ventas y proveedores.
+- Organizar clientes y medicamentos mediante árboles binarios de búsqueda.
+- Administrar el inventario por medio de lotes.
+- Gestionar la atención de clientes mediante una cola.
+- Registrar ventas y mantener el historial de compras.
+- Administrar las reservas de medicamentos.
+- Cargar información desde archivos de texto.
+- Generar reportes sobre las operaciones de la farmacia.
+- Aplicar el uso de memoria dinámica y la liberación de memoria.
 
-### Objetivos Específicos
+## Integrantes
 
-- Implementar árboles binarios de búsqueda para la organización de clientes y medicamentos.
-- Gestionar el inventario mediante listas enlazadas de lotes.
-- Implementar una cola de atención para administrar el orden de los clientes.
-- Registrar y administrar las ventas realizadas.
-- Gestionar las reservas de medicamentos.
-- Mantener un historial de compras por cliente.
-- Utilizar archivos de texto para la persistencia de la información.
-- Generar reportes que faciliten el análisis de las operaciones de la farmacia.
-- Aplicar técnicas de manejo de memoria dinámica en lenguaje C.
+- Bryan Saldaña
+- Carolina Sánchez
 
----
+## Funcionalidades
 
-## 👥 Integrantes
+### Clientes
 
-| Integrante | Rol |
-|:---:|:---|
-| Bryan Saldaña | Desarrollo del sistema |
-| Carolina Sánchez | Desarrollo del sistema |
+- Registrar y buscar clientes.
+- Administrar la información de los clientes.
+- Consultar el historial de compras.
+- Gestionar las reservas asociadas a cada cliente.
 
-**Asignatura:** Programación II  
-**Institución:** Universidad de Cuenca
+### Medicamentos e inventario
 
----
+- Registrar y buscar medicamentos.
+- Administrar los lotes de cada medicamento.
+- Controlar las cantidades disponibles.
+- Organizar los lotes según su fecha de caducidad.
+- Consultar la disponibilidad de medicamentos.
 
-## ⚙️ Funcionalidades
+### Ventas
 
-### 👤 Gestión de Clientes
+- Registrar ventas asociadas a clientes.
+- Incluir el detalle de los medicamentos vendidos.
+- Actualizar las cantidades del inventario.
+- Registrar las compras en el historial del cliente.
 
-- Registro de clientes.
-- Búsqueda de clientes.
-- Organización de clientes mediante un árbol binario de búsqueda.
-- Administración del historial de compras.
-- Gestión de reservas asociadas a cada cliente.
+### Reservas
 
-### 💊 Gestión de Medicamentos
+- Registrar reservas de medicamentos.
+- Consultar y cancelar reservas.
+- Gestionar las reservas pendientes.
 
-- Registro de medicamentos.
-- Búsqueda y administración de medicamentos.
-- Organización mediante un árbol binario de búsqueda.
-- Control de inventario mediante lotes.
-- Gestión de fechas de caducidad.
-- Control de disponibilidad de medicamentos.
+### Proveedores
 
-### 📦 Gestión de Inventario
+- Registrar y administrar proveedores.
+- Asociar proveedores con los lotes correspondientes.
 
-- Administración de lotes de medicamentos.
-- Control de cantidades disponibles.
-- Seguimiento de fechas de vencimiento.
-- Organización de lotes según su fecha de caducidad.
-- Control de stock para las operaciones de venta.
+### Atención
 
-### 🛒 Gestión de Ventas
+- Registrar clientes en la cola de atención.
+- Atenderlos respetando el orden de llegada.
 
-- Registro de ventas.
-- Asociación de ventas con clientes.
-- Administración de los detalles de cada venta.
-- Actualización del inventario al realizar ventas.
-- Registro del historial de compras.
+## Estructuras de datos
 
-### 📋 Gestión de Reservas
+Para organizar la información, el sistema utiliza las siguientes estructuras:
 
-- Registro de reservas de medicamentos.
-- Asociación de reservas con clientes.
-- Cancelación y administración de reservas.
-- Gestión de reservas pendientes.
-
-### 🏭 Gestión de Proveedores
-
-- Registro de proveedores.
-- Administración de la información de proveedores.
-- Organización mediante listas enlazadas.
-
-### 🧾 Gestión de Atención
-
-- Registro de clientes en la cola de atención.
-- Atención de clientes respetando el orden de llegada.
-- Administración de la cola mediante una estructura FIFO.
-
----
-
-## 🧠 Estructuras de Datos
-
-El sistema utiliza diferentes estructuras de datos dinámicas para organizar la información.
-
-| Estructura | Aplicación en FarmaU |
+| Estructura | Uso |
 |:---|:---|
-| Árbol Binario de Búsqueda (ABB) | Organización de clientes y medicamentos |
-| Lista enlazada | Administración de proveedores, ventas y lotes |
-| Cola FIFO | Gestión del orden de atención de clientes |
-| Pila | Historial de compras de los clientes |
-| Listas de detalles | Administración de los medicamentos asociados a ventas y reservas |
-| Memoria dinámica | Creación y liberación de nodos durante la ejecución |
+| Árbol binario de búsqueda | Organización de clientes y medicamentos |
+| Listas enlazadas | Administración de proveedores, lotes, ventas y reservas |
+| Cola FIFO | Organización del orden de atención |
+| Pila | Historial de compras de cada cliente |
+| Listas de detalles | Información de los medicamentos incluidos en ventas y reservas |
 
-Estas estructuras permiten una administración flexible de la información, evitando depender exclusivamente de arreglos estáticos.
+También se utiliza memoria dinámica para crear y liberar los nodos durante la ejecución del programa.
 
----
+## Organización del proyecto
 
-## 🗂️ Organización del Proyecto
-
-El repositorio está organizado de la siguiente manera:
+La carpeta del proyecto está organizada de la siguiente manera:
 
 ```text
 farmacia-programacion2/
-│
-├── data/              # Archivos TXT utilizados para almacenar información
-│
-├── diagrama/          # Diagramas relacionados con el diseño del sistema
-│
-├── include/           # Archivos de cabecera (.h)
-│
-├── reportes/          # Reportes generados por el sistema
-│
-├── src/               # Archivos fuente del programa (.c)
-│
-└── README.md          # Documentación principal del proyecto
+|
+|-- data/        Archivos TXT utilizados para cargar información
+|-- diagrama/    Diagramas del diseño del sistema
+|-- include/     Archivos de cabecera (.h)
+|-- reportes/    Reportes generados por el programa
+|-- src/         Archivos fuente (.c)
+|-- README.md    Documentación del proyecto
 ```
 
----
+## Gestión de datos
 
-## 💾 Gestión de Datos
+El programa utiliza archivos de texto `.txt` ubicados en la carpeta `data/` para cargar información inicial de clientes, medicamentos, lotes y proveedores.
 
-FarmaU utiliza archivos de texto `.txt` para almacenar y recuperar información.
+Estos archivos sirven como datos de entrada para el funcionamiento del sistema.
 
-La persistencia de datos permite que el sistema cargue información previamente registrada y la utilice durante la ejecución.
+## Reportes
 
-Los archivos de datos se encuentran organizados dentro de la carpeta `data/`.
+FarmaU genera reportes en formato `.txt`, que se guardan en la carpeta `reportes/`.
 
-El sistema utiliza archivos de texto para:
+Los reportes disponibles son:
 
-- Cargar información inicial.
-- Recuperar registros almacenados.
-- Mantener información de las entidades gestionadas.
-- Facilitar la persistencia de los datos entre ejecuciones.
+- `top5.txt`: muestra el reporte Top 5 de medicamentos.
+- `stock_minimo.txt`: presenta los medicamentos que requieren revisar su nivel de existencias.
+- `ingresos.txt`: muestra los ingresos de ventas para un intervalo seleccionado.
+- `caducidad.txt`: presenta información de medicamentos vencidos o próximos a vencer.
 
----
+## Compilación y ejecución
 
-## 📊 Reportes
+El proyecto está desarrollado en lenguaje C y sus archivos fuente se encuentran en la carpeta `src/`, mientras que los archivos de cabecera están en `include/`.
 
-El sistema permite generar reportes en formato `.txt`, facilitando la consulta de información relevante para la administración de la farmacia.
+Para ejecutar el programa:
 
-Los reportes se almacenan dentro de la carpeta `reportes/`.
+1. Abrir el proyecto en el entorno de desarrollo utilizado.
+2. Verificar que los archivos fuente y de cabecera estén incluidos.
+3. Compilar el programa.
+4. Ejecutar la aplicación desde el entorno de desarrollo.
 
-Entre los reportes contemplados se encuentran:
+Se debe mantener disponibles las carpetas `data/` y `reportes/` para que el programa pueda acceder a los archivos de entrada y generar los reportes.
 
-- Reporte de medicamentos.
-- Reporte de inventario.
-- Reporte de ventas.
-- Reporte de medicamentos con stock bajo.
-- Reporte de medicamentos vencidos o próximos a vencer.
-- Reportes relacionados con la actividad de la farmacia.
+## Tecnologías utilizadas
 
-Los reportes permiten visualizar y analizar la información registrada por el sistema.
+- Lenguaje C
+- Visual Studio
+- Archivos de texto (`.txt`)
+- Git y GitHub
 
----
+## Contexto académico
 
-## 🚀 Compilación y Ejecución
+FarmaU fue desarrollado como trabajo final de la asignatura Programación II de la Universidad de Cuenca.
 
-### Requisitos
-
-Para ejecutar el proyecto se requiere:
-
-- Sistema operativo Windows.
-- Visual Studio con soporte para lenguaje C.
-- Archivos del proyecto FarmaU.
-
-### Pasos para ejecutar
-
-1. Descargar o clonar el repositorio.
-2. Abrir el proyecto en Visual Studio.
-3. Verificar que los archivos fuente y de cabecera estén incluidos.
-4. Compilar el proyecto desde Visual Studio.
-5. Ejecutar el programa.
-6. Utilizar el menú principal para acceder a las funcionalidades del sistema.
-
-El sistema funciona mediante una interfaz de consola que permite seleccionar las diferentes opciones de gestión.
-
----
-
-## 🛠️ Tecnologías Utilizadas
-
-| Tecnología | Uso |
-|:---|:---|
-| Lenguaje C | Desarrollo de la aplicación |
-| Visual Studio | Entorno de desarrollo y compilación |
-| Git | Control de versiones |
-| GitHub | Repositorio del proyecto |
-| Archivos TXT | Persistencia de información |
-| Estructuras de datos dinámicas | Organización y gestión de los registros |
-
----
-
-## 📚 Contexto Académico
-
-Este proyecto fue desarrollado como trabajo final de la asignatura **Programación II** de la Universidad de Cuenca.
-
-Su propósito es aplicar los conocimientos adquiridos durante el ciclo académico sobre:
-
-- Programación estructurada.
-- Manejo de punteros.
-- Memoria dinámica.
-- Estructuras de datos.
-- Árboles binarios de búsqueda.
-- Listas enlazadas.
-- Pilas y colas.
-- Manejo de archivos.
-- Modularización del código.
-
----
-
-<div align="center">
-
-### 💊 FarmaU
-**Sistema de Gestión de Farmacia**
-
-Desarrollado como proyecto académico en la Universidad de Cuenca.
-
-</div>
+El proyecto permite aplicar temas estudiados durante el ciclo, como programación modular, punteros, memoria dinámica, árboles binarios de búsqueda, listas enlazadas, pilas, colas y manejo de archivos.
