@@ -1,0 +1,6 @@
+
+Top 5 medicamentos mas vendidos
+
+Puesto  Codigo   Nombre                    Vendidos
+--------------------------------------------------
+No hay ventas registradas

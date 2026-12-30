@@ -648,10 +648,15 @@ void menuReportes(Medicamento *raizMedicamento, ListaVentas *ventas){
     //case: 1 y 2
     char hoy[11];
 
+    //case: 3
+    char desde[11];
+    char hasta[11];
+
     do{
         printf("Reportes\n");
         printf("1. Stock bajo\n");
         printf("2. Lotes caducados y por caducar\n");
+        printf("3. Generar reportes .txt\n");
         printf("0. Volver\n");
         printf("Ingrese la opcion: ");
 
@@ -678,6 +683,22 @@ void menuReportes(Medicamento *raizMedicamento, ListaVentas *ventas){
                 printf("Fecha de hoy (dd/mm/aaaa): ");
                 leerFecha(hoy);
                 mostrarCaducidad(stdout, raizMedicamento, hoy);
+                pausa();
+                clean();
+            break;
+            
+            // Generar los 4 archivos
+            case 3:
+                printf("Fecha de hoy (dd/mm/aaaa): ");
+                leerFecha(hoy);
+
+                printf("Ingresos desde (dd/mm/aaaa): ");
+                leerFecha(desde);
+
+                printf("Ingresos hasta (dd/mm/aaaa): ");
+                leerFecha(hasta);
+
+                generarReportes(raizMedicamento, ventas, hoy, desde, hasta);
                 pausa();
                 clean();
             break;

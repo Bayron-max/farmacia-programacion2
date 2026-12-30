@@ -1,0 +1,8 @@
+
+Lotes caducados y por caducar al 30/12/2026
+
+Medicamento               Lote     Caduca       Cant.    Estado
+------------------------------------------------------------------------
+Paracetamol               L1       15/01/2027   40       Faltan 16 dias
+Ibuprofeno                L4       15/12/2026   20       Caducado
+Omeprazol                 L6       25/01/2027   30       Faltan 26 dias

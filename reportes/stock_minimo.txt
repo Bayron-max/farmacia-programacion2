@@ -1,0 +1,6 @@
+
+Medicamentos con stock bajo al 30/12/2026
+
+Codigo   Nombre                    Stock    Minimo
+--------------------------------------------------
+M20      Loratadina                8        15
