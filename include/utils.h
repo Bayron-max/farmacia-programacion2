@@ -8,4 +8,9 @@ void pausa();
 // Usamos en lotes.c
 int fechaANumero(char fecha[]);
 
+// VALIDAR FECHA
+int validarFecha(char fecha[]);
+
+void leerFecha(char fecha[]);
+
 #endif

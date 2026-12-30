@@ -8,6 +8,8 @@
 #include "../include/proveedores.h"
 #include "../include/lotes.h"
 #include "../include/ventas.h"
+#include "../include/historial.h"
+#include "../include/reservas.h"
 
 // Submenu de clientes
 /*ANTES: Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola);*/
@@ -26,6 +28,9 @@ Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola, ListaVentas *ventas){
         printf("3. Buscar\n");
         printf("4. Modificar\n");
         printf("5. Eliminar\n");
+
+        printf("6. Historial de compras\n");
+
         printf("0. Volver\n");
         printf("Ingrese la opcion: ");
 
@@ -128,6 +133,24 @@ Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola, ListaVentas *ventas){
                     clean();
                     printf("Eliminado correctamente.\n\n");
                 }
+            break;
+
+            // Historial de compras
+            case 6:
+                printf("Historial\n");
+                printf("Ingrese la cedula: ");
+                scanf(" %10s", cedula);
+
+                encontrado = buscarCliente(raiz, cedula);
+
+                if(encontrado == NULL){
+                    printf("\nCliente no encontrado\n");
+                }else{
+                    mostrarHistorial(encontrado);
+                }
+
+                pausa();
+                clean();
             break;
 
             case 0:
@@ -331,7 +354,7 @@ void menuAtencion(ColaAtencion *cola, Cliente *raiz, ListaVentas *ventas, Medica
                     clean();
                 }else{
                     printf("Ingrese la fecha (dd/mm/aaaa): ");
-                    scanf(" %10s", fecha);
+                    leerFecha(fecha);
                     encolar(cola, encontrado, fecha);
                     clean();
                     printf("Agregado correctamente.\n\n");
@@ -461,6 +484,157 @@ Proveedor *menuProveedores(Proveedor *lista){
     return lista;
 }
 
+// Submenu de ventas y reservas, devuelve el contador de reservas
+int menuVentas(Cliente *raiz, Medicamento *raizMedicamento, ListaVentas *ventas, int numReserva){
 
+    int opcion;
+
+    //case: 2
+    char cedula[11];
+    Cliente *encontrado;
+
+    //case: 4
+    int codigo;
+
+    do{
+        printf("Ventas y reservas\n");
+        printf("1. Consultar venta\n");
+        printf("2. Registrar reserva\n");
+        printf("3. Mostrar reservas\n");
+        printf("4. Cancelar reserva\n");
+        printf("5. Concretar reserva\n");
+        printf("0. Volver\n");
+        printf("Ingrese la opcion: ");
+
+        if(scanf(" %d", &opcion) != 1){
+            scanf("%*[^\n]");
+            opcion = -1;
+        }
+
+        clean();
+
+        switch(opcion){
+
+            // Consultar venta
+            case 1:
+                consultarVenta(ventas);
+                pausa();
+                clean();
+            break;
+
+            // Registrar reserva
+            case 2:
+                printf("Registrar reserva\n");
+                printf("Ingrese la cedula: ");
+                scanf(" %10s", cedula);
+
+                encontrado = buscarCliente(raiz, cedula);
+
+                if(encontrado == NULL){
+                    printf("\nCliente no encontrado\n");
+                }else if(registrarReserva(encontrado, raizMedicamento, numReserva + 1) == 1){
+                    numReserva = numReserva + 1;
+                }
+
+                pausa();
+                clean();
+            break;
+
+            // Mostrar reservas
+            case 3:
+                printf("Mostrar reservas\n");
+                printf("Ingrese la cedula: ");
+                scanf(" %10s", cedula);
+
+                encontrado = buscarCliente(raiz, cedula);
+
+                if(encontrado == NULL){
+                    printf("\nCliente no encontrado\n");
+                }else{
+                    mostrarReservas(encontrado);
+                }
+
+                pausa();
+                clean();
+            break;
+
+            // Cancelar reserva
+            case 4:
+                printf("Cancelar reserva\n");
+                printf("Ingrese la cedula: ");
+                scanf(" %10s", cedula);
+
+                encontrado = buscarCliente(raiz, cedula);
+
+                if(encontrado == NULL){
+                    printf("\nCliente no encontrado\n");
+                }else if(encontrado->reservas == NULL){
+                    printf("El cliente no tiene reservas\n");
+                }else{
+                    // primero se muestran para saber el codigo
+                    mostrarReservas(encontrado);
+
+                    printf("\nCodigo a cancelar (0 para salir): ");
+
+                    if(scanf(" %d", &codigo) != 1){
+                        scanf("%*[^\n]");
+                        codigo = 0;
+                    }
+
+                    if(codigo != 0){
+                        if(cancelarReserva(encontrado, codigo) == 1){
+                            printf("Reserva cancelada\n");
+                        }else{
+                            printf("Reserva no encontrada\n");
+                        }
+                    }
+                }
+
+                pausa();
+                clean();
+            break;
+            
+            // Concretar reserva
+            case 5:
+                printf("Concretar reserva\n");
+                printf("Ingrese la cedula: ");
+                scanf(" %10s", cedula);
+
+                encontrado = buscarCliente(raiz, cedula);
+
+                if(encontrado == NULL){
+                    printf("\nCliente no encontrado\n");
+                }else if(encontrado->reservas == NULL){
+                    printf("El cliente no tiene reservas\n");
+                }else{
+                    mostrarReservas(encontrado);
+
+                    printf("\nCodigo a concretar (0 para salir): ");
+
+                    if(scanf(" %d", &codigo) != 1){
+                        scanf("%*[^\n]");
+                        codigo = 0;
+                    }
+
+                    if(codigo != 0){
+                        concretarReserva(ventas, encontrado, codigo);
+                    }
+                }
+
+                pausa();
+                clean();
+            break;
+
+            case 0:
+            break;
+
+            default:
+                printf("Opcion no valida, intente otra vez.\n\n");
+            break;
+        }
+    }while(opcion != 0);
+
+    return numReserva;
+}
 
 

@@ -10,6 +10,12 @@ typedef struct Cliente{
     char correo[60];
     int estado;             // 1:activo | 0:inactivo
 
+    //HISORIAL
+    struct NodoHistorial *historial;   // tope de la pila de compras
+
+    //RESERVA
+    struct Reserva *reservas;      // inicio de su lista de reservas
+
     struct Cliente *izq;    // hijo con cedula menor
     struct Cliente *der;    // hijo con cedula mayor
 
@@ -120,10 +126,42 @@ typedef struct ListaVentas{
 /*================================================================================*/
 
 // Historial: pila de compras de cada cliente
-//cliente->historial -> [Venta 3] -> [Venta 1] -> NULL
+// cliente->historial -> [Venta 3] -> [Venta 1] -> NULL
+typedef struct NodoHistorial{
+    struct Venta *venta;            // apunta a la venta, no es una copia
 
+    struct NodoHistorial *sig;      // compra anterior
 
+}NodoHistorial;
 
+/*================================================================================*/
 
+/*
+cliente->reservas -> [1 | 30/12/2026] -> [2 | 02/01/2027] -> NULL
+                            |
+                            v
+                      [Paracetamol x2] -> [Ibuprofeno x1] -> NULL
+*/
+
+// Reserva: nodo de la lista de cada cliente
+// cliente->reservas -> [1] -> [2] -> NULL
+typedef struct Reserva{
+    int codigo;                     // lo pone el programa
+    char fecha[11];
+
+    struct DetalleReserva *detalles;    // inicio de su lista de medicamentos
+
+    struct Reserva *sig;
+
+}Reserva;
+
+// DetalleReserva: cada medicamento de una reserva
+typedef struct DetalleReserva{
+    Medicamento *medicamento;       // apunta al nodo del ABB
+    int cantidad;
+
+    struct DetalleReserva *sig;
+
+}DetalleReserva;
 
 #endif

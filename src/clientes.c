@@ -25,6 +25,11 @@ Cliente *crearCliente(char cedula[], char nombre[], char direccion[], char telef
     //3. Estado (Por defecto sera 1 = activo)
     nuevo->estado = 1;
 
+    //HISTORIAL
+    nuevo->historial = NULL;    // la pila empieza vacia
+    //RESERVA
+    nuevo->reservas = NULL;     // empieza sin reservas
+
     //4.Nodos  
     nuevo->izq = NULL;
     nuevo->der = NULL;

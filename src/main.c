@@ -14,6 +14,8 @@ int main(){
     Proveedor *listaProveedores = NULL;
     ListaVentas ventas = {0, NULL, NULL}; 
 
+    int numReserva = 0;     // contador de reservas
+    
     int opcion;
 
     // cargar los datos al iniciar
@@ -54,9 +56,8 @@ int main(){
             break;
 
             case 4:
-                consultarVenta(&ventas);
-                pausa();
-                clean();
+                //ANTES: consultarVenta(&ventas);
+                numReserva = menuVentas(raiz, raizMedicamento, &ventas, numReserva);
             break;
 
             // se hara mas adelante

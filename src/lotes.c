@@ -108,7 +108,7 @@ void registrarLote(Medicamento *raiz, char codigoMedicamento[], Proveedor *lista
 
     //4. Pedir los demas datos
     printf("Fecha de caducidad (dd/mm/aaaa): ");
-    scanf(" %10s", caducidad);
+    leerFecha(caducidad);
 
     printf("Cantidad: ");
     scanf(" %d", &cantidad);

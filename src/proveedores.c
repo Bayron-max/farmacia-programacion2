@@ -104,3 +104,6 @@ void mostrarProveedores(Proveedor *lista){
         actual = actual->sig;
     }
 }
+
+
+

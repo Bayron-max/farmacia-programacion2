@@ -5,6 +5,7 @@
 #include "../include/ventas.h"
 #include "../include/utils.h"
 #include "../include/medicamentos.h"
+#include "../include/historial.h"
 
 // crea una venta vacia, sin detalles
 Venta *crearVenta(char fecha[], Cliente *cliente){
@@ -181,6 +182,10 @@ void confirmarVenta(ListaVentas *ventas, Venta *venta){
 
     //2. Guardar la venta en la lista
     agregarVenta(ventas, venta);
+
+    //HISTORIAL
+    //3. Apilar en el historial del cliente
+    apilarHistorial(venta->cliente, venta);
 }
 
 // libera una venta cancelada, el stock no se toco

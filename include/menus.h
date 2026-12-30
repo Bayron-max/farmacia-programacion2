@@ -15,5 +15,10 @@ void menuAtencion(ColaAtencion *cola, Cliente *raiz, ListaVentas *ventas, Medica
 
 Proveedor *menuProveedores(Proveedor *lista);
 
+int menuVentas(Cliente *raiz, Medicamento *raizMedicamento, ListaVentas *ventas, int numReserva);
+
+
+
+
 
 #endif
