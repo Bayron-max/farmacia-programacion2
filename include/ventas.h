@@ -37,4 +37,7 @@ int tieneCompras(ListaVentas *ventas, Cliente *cliente);
 
 int medicamentoEnVentas(ListaVentas *ventas, Medicamento *medicamento);
 
+// LIBERAR MEMORIA
+void liberarVentas(ListaVentas *ventas);
+
 #endif

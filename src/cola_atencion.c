@@ -119,4 +119,11 @@ int estaEnCola(ColaAtencion *cola, Cliente *cliente){
 }
 
 
+// libera toda la cola
+void liberarCola(ColaAtencion *cola){
 
+    while(cola->inicio != NULL){
+        atender(cola);
+    }
+
+}

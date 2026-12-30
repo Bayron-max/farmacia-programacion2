@@ -15,4 +15,7 @@ Proveedor *registrarProveedor(Proveedor *lista);
 
 void mostrarProveedores(Proveedor *lista);
 
+// LIBERAR MEMORIA
+void liberarProveedores(Proveedor *lista);
+
 #endif

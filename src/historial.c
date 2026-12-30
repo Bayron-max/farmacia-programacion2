@@ -59,4 +59,18 @@ void mostrarHistorial(Cliente *cliente){
     }
 }
 
+// libera la pila del historial del cliente
+void liberarHistorial(Cliente *cliente){
+
+    NodoHistorial *actual = cliente->historial;
+
+    while(actual != NULL){
+        NodoHistorial *siguiente = actual->sig;
+        free(actual);
+        actual = siguiente;
+    }
+
+    cliente->historial = NULL;
+
+}
 

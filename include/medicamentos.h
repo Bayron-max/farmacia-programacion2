@@ -23,4 +23,7 @@ Medicamento *eliminarMedicamento(Medicamento *raiz, char codigo[]);
 // Mostrar los datos de UN SOLO medicamento (se usa al buscar)
 void mostrarDatosMedicamento(Medicamento *medicamento);
 
+// LIBERAR MEMORIA
+void liberarArbolMedicamentos(Medicamento *raiz);
+
 #endif

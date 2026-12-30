@@ -333,3 +333,17 @@ void mostrarDatosMedicamento(Medicamento *medicamento){
     }
 }
 
+// libera todo el arbol de medicamentos
+void liberarArbolMedicamentos(Medicamento *raiz){
+    if(raiz == NULL){
+        return;
+    }
+
+    liberarArbolMedicamentos(raiz->izq);
+    liberarArbolMedicamentos(raiz->der);
+
+    liberarLotes(raiz->lotes);
+
+    free(raiz);
+}
+

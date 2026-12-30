@@ -26,5 +26,7 @@ void modificarCliente(Cliente *raiz, char cedula[]);
 // Eliminar Cliente
 Cliente *eliminarCliente(Cliente *raiz, char cedula[]);
 
+// LIBERAR MEMORIA
+void liberarArbolClientes(Cliente *raiz);
 
 #endif

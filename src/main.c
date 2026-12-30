@@ -5,6 +5,14 @@
 #include "../include/datos.h"
 #include "../include/ventas.h"
 
+#include "../include/clientes.h"
+#include "../include/medicamentos.h"
+#include "../include/cola_atencion.h"
+#include "../include/proveedores.h"
+#include "../include/historial.h"
+#include "../include/reservas.h"
+#include "../include/lotes.h"
+
 int main(){
 
     // los datos viven aqui y se pasan a los submenus
@@ -78,5 +86,12 @@ int main(){
         }
     }while(opcion != 0);
 
+    // liberar memoria
+    liberarCola(&cola);
+    liberarArbolClientes(raiz);
+    liberarVentas(&ventas);
+    liberarArbolMedicamentos(raizMedicamento);
+    liberarProveedores(listaProveedores);
+    
     return 0;
 }

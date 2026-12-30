@@ -113,5 +113,16 @@ void mostrarProveedores(Proveedor *lista){
     }
 }
 
+// libera toda la lista de proveedores
+void liberarProveedores(Proveedor *lista){
 
+    Proveedor *actual = lista;
+
+    while(actual != NULL){
+        Proveedor *siguiente = actual->sig;
+        free(actual);
+        actual = siguiente;
+    }
+
+}
 

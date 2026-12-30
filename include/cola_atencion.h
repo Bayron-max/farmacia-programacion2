@@ -17,6 +17,9 @@ void verSiguiente(ColaAtencion *cola);
 //Atender (descolar)
 void atender(ColaAtencion *cola);
 
+// Liberar toda la cola
+void liberarCola(ColaAtencion *cola);
+
 // Comprobacion extra para 5.Eliminar
 int estaEnCola(ColaAtencion *cola, Cliente *cliente);
 

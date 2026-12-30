@@ -357,3 +357,16 @@ int medicamentoEnReservas(Cliente *raiz, Medicamento *medicamento){
     return medicamentoEnReservas(raiz->der, medicamento);
 }
 
+
+// libera todas las reservas del cliente
+void liberarReservasCliente(Cliente *cliente){
+    Reserva *actual = cliente->reservas;
+
+    while(actual != NULL){
+        Reserva *siguiente = actual->sig;
+        liberarReserva(actual);
+        actual = siguiente;
+    }
+
+    cliente->reservas = NULL;
+}

@@ -4,6 +4,8 @@
 
 #include "../include/clientes.h"
 #include "../include/utils.h"    //clean, pausa
+#include "../include/historial.h"
+#include "../include/reservas.h"
 
 Cliente *crearCliente(char cedula[], char nombre[], char direccion[], char telefono[], char correo[]){
 
@@ -306,7 +308,20 @@ Cliente *eliminarCliente(Cliente *raiz, char cedula[]){
     return raiz;
 }
 
+// libera todo el arbol de clientes
+void liberarArbolClientes(Cliente *raiz){
+    if(raiz == NULL){
+        return;
+    }
 
+    liberarArbolClientes(raiz->izq);
+    liberarArbolClientes(raiz->der);
+
+    liberarHistorial(raiz);
+    liberarReservasCliente(raiz);
+
+    free(raiz);
+}
 
 
 

@@ -359,5 +359,19 @@ int medicamentoEnVentas(ListaVentas *ventas, Medicamento *medicamento){
     return 0;
 }
 
+// libera todas las ventas
+void liberarVentas(ListaVentas *ventas){
 
+    Venta *actual = ventas->inicio;
+
+    while(actual != NULL){
+        Venta *siguiente = actual->sig;
+        liberarVenta(actual);
+        actual = siguiente;
+    }
+
+    ventas->inicio = NULL;
+    ventas->fin = NULL;
+
+}
 

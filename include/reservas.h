@@ -23,6 +23,9 @@ void mostrarReservas(Cliente *cliente);
 
 void liberarReserva(Reserva *reserva);
 
+// LIBERAR MEMORIA
+void liberarReservasCliente(Cliente *cliente);
+
 int cancelarReserva(Cliente *cliente, int codigo);
 
 Reserva *buscarReserva(Cliente *cliente, int codigo);
