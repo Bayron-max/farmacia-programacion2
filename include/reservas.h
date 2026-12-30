@@ -29,4 +29,6 @@ Reserva *buscarReserva(Cliente *cliente, int codigo);
 
 void concretarReserva(ListaVentas *ventas, Cliente *cliente, int codigo);
 
+int medicamentoEnReservas(Cliente *raiz, Medicamento *medicamento);
+
 #endif

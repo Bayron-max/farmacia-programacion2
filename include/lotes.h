@@ -17,4 +17,6 @@ void mostrarLotes(Lote *lista);
 
 int calcularStock(Lote *lista);
 
+void liberarLotes(Lote *lista);
+
 #endif

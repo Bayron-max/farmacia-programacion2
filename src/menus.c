@@ -10,6 +10,7 @@
 #include "../include/ventas.h"
 #include "../include/historial.h"
 #include "../include/reservas.h"
+#include "../include/reportes.h"
 
 // Submenu de clientes
 /*ANTES: Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola);*/
@@ -121,9 +122,9 @@ Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola, ListaVentas *ventas){
                     clean();
                 }
                 //3. Si tiene compras no se borra, queda inactivo
-                else if(tieneCompras(ventas, encontrado) == 1){
+                else if(tieneCompras(ventas, encontrado) == 1 || encontrado->reservas != NULL){
                     encontrado->estado = 0;
-                    printf("Tiene compras registradas, queda Inactivo\n");
+                    printf("Tiene compras o reservas, queda Inactivo\n");
                     pausa();
                     clean();
                 }
@@ -166,7 +167,7 @@ Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola, ListaVentas *ventas){
 }
 
 // Submenu de medicamentos
-Medicamento *menuMedicamentos(Medicamento *raiz, Proveedor *listaProveedores){
+Medicamento *menuMedicamentos(Medicamento *raiz, Proveedor *listaProveedores, Cliente *raizCliente, ListaVentas *ventas){
 
     int opcion;
 
@@ -257,15 +258,17 @@ Medicamento *menuMedicamentos(Medicamento *raiz, Proveedor *listaProveedores){
                     pausa();
                     clean();
                 }
-                //2. Si tiene lotes no se borra, queda inactivo
-                else if(encontrado->lotes != NULL){
+                //2. Con stock, ventas o reservas no se borra, queda inactivo
+                else if(calcularStock(encontrado->lotes) > 0 || medicamentoEnVentas(ventas, encontrado) == 1 || medicamentoEnReservas(raizCliente, encontrado) == 1){
                     encontrado->estado = 0;
-                    printf("Tiene lotes registrados, queda Inactivo\n");
+                    printf("Tiene stock, ventas o reservas, queda Inactivo\n");
                     pausa();
                     clean();
                 }
-                //3. Si no tiene lotes se elimina del ABB
+                //3. Si no, se elimina del ABB
                 else{
+                    liberarLotes(encontrado->lotes);    // libera los lotes vacios
+                    encontrado->lotes = NULL;
                     raiz = eliminarMedicamento(raiz, codigo);
                     clean();
                     printf("Eliminado correctamente.\n\n");
@@ -593,7 +596,7 @@ int menuVentas(Cliente *raiz, Medicamento *raizMedicamento, ListaVentas *ventas,
                 pausa();
                 clean();
             break;
-            
+
             // Concretar reserva
             case 5:
                 printf("Concretar reserva\n");
@@ -636,5 +639,58 @@ int menuVentas(Cliente *raiz, Medicamento *raizMedicamento, ListaVentas *ventas,
 
     return numReserva;
 }
+
+// Submenu de reportes
+void menuReportes(Medicamento *raizMedicamento, ListaVentas *ventas){
+
+    int opcion;
+
+    //case: 1 y 2
+    char hoy[11];
+
+    do{
+        printf("Reportes\n");
+        printf("1. Stock bajo\n");
+        printf("2. Lotes caducados y por caducar\n");
+        printf("0. Volver\n");
+        printf("Ingrese la opcion: ");
+
+        if(scanf(" %d", &opcion) != 1){
+            scanf("%*[^\n]");
+            opcion = -1;
+        }
+
+        clean();
+
+        switch(opcion){
+
+            // Stock bajo
+            case 1:
+                printf("Fecha de hoy (dd/mm/aaaa): ");
+                leerFecha(hoy);
+                mostrarStockBajo(stdout, raizMedicamento, hoy);
+                pausa();
+                clean();
+            break;
+
+            // Caducados y por caducar
+            case 2:
+                printf("Fecha de hoy (dd/mm/aaaa): ");
+                leerFecha(hoy);
+                mostrarCaducidad(stdout, raizMedicamento, hoy);
+                pausa();
+                clean();
+            break;
+
+            case 0:
+            break;
+
+            default:
+                printf("Opcion no valida, intente otra vez.\n\n");
+            break;
+        }
+    }while(opcion != 0);
+}
+
 
 

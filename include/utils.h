@@ -13,4 +13,7 @@ int validarFecha(char fecha[]);
 
 void leerFecha(char fecha[]);
 
+int fechaADias(char fecha[]);
+
+
 #endif

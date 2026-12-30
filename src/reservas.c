@@ -331,4 +331,29 @@ void concretarReserva(ListaVentas *ventas, Cliente *cliente, int codigo){
     }
 }
 
+// si algun cliente del arbol tiene el medicamento reservado
+int medicamentoEnReservas(Cliente *raiz, Medicamento *medicamento){
+
+    // no hay mas clientes por este lado
+    if(raiz == NULL){
+        return 0;
+    }
+
+    //1. Revisar las reservas de este cliente
+    Reserva *actual = raiz->reservas;
+
+    while(actual != NULL){
+        if(buscarDetalleReserva(actual, medicamento) != NULL){
+            return 1;
+        }
+        actual = actual->sig;
+    }
+
+    //2. Buscar en el hijo izquierdo y luego en el derecho
+    if(medicamentoEnReservas(raiz->izq, medicamento) == 1){
+        return 1;
+    }
+
+    return medicamentoEnReservas(raiz->der, medicamento);
+}
 

@@ -336,4 +336,28 @@ int tieneCompras(ListaVentas *ventas, Cliente *cliente){
 }
 
 
+//Reglas de eliminar
+//Un medicamento solo se borra si no tiene stock, ventas ni reservas.
+
+// si el medicamento aparece en alguna venta, 0 si no
+int medicamentoEnVentas(ListaVentas *ventas, Medicamento *medicamento){
+
+    Venta *venta = ventas->inicio;
+
+    while(venta != NULL){
+        DetalleVenta *detalle = venta->detalles;
+
+        while(detalle != NULL){
+            if(detalle->medicamento == medicamento){
+                return 1;
+            }
+            detalle = detalle->sig;
+        }
+        venta = venta->sig;
+    }
+
+    return 0;
+}
+
+
 

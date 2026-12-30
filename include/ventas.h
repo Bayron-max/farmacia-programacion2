@@ -35,4 +35,6 @@ void consultarVenta(ListaVentas *ventas);
 
 int tieneCompras(ListaVentas *ventas, Cliente *cliente);
 
+int medicamentoEnVentas(ListaVentas *ventas, Medicamento *medicamento);
+
 #endif

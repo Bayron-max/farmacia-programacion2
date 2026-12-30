@@ -1,4 +1,4 @@
-#include <stdio.h>
+#include <stdio.h>      // stdout
 #include <stdlib.h>     // system
 #include <string.h>     // strlen, strcpy
 #include "../include/utils.h"
@@ -88,6 +88,30 @@ void leerFecha(char fecha[]){
     }
 
     strcpy(fecha, texto);
+}
+
+// convierte la fecha en una cantidad de dias, para poder restar dos fechas
+int fechaADias(char fecha[]){
+
+    int dia = 0, mes = 0, anio = 0;
+    int diasMes[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    sscanf(fecha, "%d/%d/%d", &dia, &mes, &anio);
+
+    // los anios completos, sumando un dia por cada bisiesto
+    int total = anio * 365 + anio / 4 - anio / 100 + anio / 400;
+
+    // los meses que ya pasaron de este anio
+    for(int i = 0; i < mes - 1; i++){
+        total = total + diasMes[i];
+    }
+
+    // en enero y febrero el 29 de este anio todavia no pasa
+    if(mes <= 2 && ((anio % 4 == 0 && anio % 100 != 0) || anio % 400 == 0)){
+        total = total - 1;
+    }
+
+    return total + dia;
 }
 
 

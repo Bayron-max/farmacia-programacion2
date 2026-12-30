@@ -48,7 +48,7 @@ int main(){
             break;
 
             case 2:
-                raizMedicamento = menuMedicamentos(raizMedicamento, listaProveedores);
+                raizMedicamento = menuMedicamentos(raizMedicamento, listaProveedores, raiz, &ventas);
             break;
 
             case 3:
@@ -60,11 +60,8 @@ int main(){
                 numReserva = menuVentas(raiz, raizMedicamento, &ventas, numReserva);
             break;
 
-            // se hara mas adelante
             case 5:
-                printf("En construccion\n");
-                pausa();
-                clean();
+                menuReportes(raizMedicamento, &ventas);
             break;
 
             case 6:

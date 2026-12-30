@@ -160,3 +160,16 @@ int calcularStock(Lote *lista){
     return total;
 }
 
+// libera toda la lista de lotes
+void liberarLotes(Lote *lista){
+
+    Lote *actual = lista;
+
+    while(actual != NULL){
+        Lote *siguiente = actual->sig;
+        free(actual);
+        actual = siguiente;
+    }
+}
+
+
