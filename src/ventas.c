@@ -4,6 +4,7 @@
 
 #include "../include/ventas.h"
 #include "../include/utils.h"
+#include "../include/medicamentos.h"
 
 // crea una venta vacia, sin detalles
 Venta *crearVenta(char fecha[], Cliente *cliente){
@@ -195,3 +196,139 @@ void liberarVenta(Venta *venta){
 
     free(venta);
 }
+
+// muestra las lineas de una venta y el total
+void mostrarDetalles(Venta *venta){
+
+    printf("%-25s %-8s %-8s %-10s %s\n", "Medicamento", "Lote", "Cant.", "Precio", "Subtotal");
+    printf("---------------------------------------------------------------\n");
+
+    DetalleVenta *actual = venta->detalles;
+
+    while(actual != NULL){
+        float subtotal = actual->cantidad * actual->precioUnitario;
+
+        printf("%-25.25s %-8s %-8d %-10.2f %.2f\n", actual->medicamento->nombre, actual->lote->codigo, actual->cantidad, actual->precioUnitario, subtotal);
+        actual = actual->sig;
+    }
+
+    printf("---------------------------------------------------------------\n");
+    printf("%-54s %.2f\n", "TOTAL", venta->total);
+}
+
+// pide los medicamentos y confirma o cancela la venta
+void registrarVenta(ListaVentas *ventas, Medicamento *raiz, Cliente *cliente, char fecha[]){
+
+    char codigo[10];
+    int cantidad;
+    int respuesta;
+
+    Venta *venta = crearVenta(fecha, cliente);
+
+    if(venta == NULL){
+        return;
+    }
+
+    //1. Agregar medicamentos hasta que escriba 0
+    do{
+        printf("\nCodigo del medicamento (0 para terminar): ");
+        scanf(" %9s", codigo);
+
+        if(strcmp(codigo, "0") != 0){
+
+            Medicamento *medicamento = buscarMedicamento(raiz, codigo);
+
+            if(medicamento == NULL){
+                printf("Medicamento no encontrado\n");
+            }else{
+                printf("%s  |  Precio: %.2f  |  Disponible: %d\n", medicamento->nombre, medicamento->precio, stockDisponible(venta, medicamento));
+                printf("Cantidad: ");
+
+                if(scanf(" %d", &cantidad) != 1){
+                    scanf("%*[^\n]");
+                    cantidad = 0;
+                }
+
+                if(agregarMedicamento(venta, medicamento, cantidad) == 1){
+                    printf("Agregado, total parcial: %.2f\n", venta->total);
+                }
+            }
+        }
+    }while(strcmp(codigo, "0") != 0);
+
+    //2. Si no agrego nada, no hay venta
+    if(venta->detalles == NULL){
+        printf("\nNo se registro ninguna venta\n");
+        liberarVenta(venta);
+        return;
+    }
+
+    //3. Mostrar el detalle y confirmar
+    printf("\n");
+    mostrarDetalles(venta);
+
+    do{
+        printf("Confirmar venta? 1.Si | 0.No: ");
+
+        if(scanf(" %d", &respuesta) != 1){
+            scanf("%*[^\n]");
+            respuesta = -1;
+        }
+    }while(respuesta != 0 && respuesta != 1);
+
+    if(respuesta == 1){
+        confirmarVenta(ventas, venta);      // aqui se descuenta el stock
+        printf("\nVenta numero %d registrada.\n", venta->num);
+    }else{
+        liberarVenta(venta);
+        printf("\nVenta cancelada\n");
+    }
+}
+
+// pide el numero, busca la venta y la muestra
+void consultarVenta(ListaVentas *ventas){
+
+    int num;
+
+    printf("Numero de venta: ");
+
+    if(scanf(" %d", &num) != 1){
+        scanf("%*[^\n]");
+        num = 0;
+    }
+
+    // recorrer la lista
+    Venta *actual = ventas->inicio;
+
+    while(actual != NULL && actual->num != num){
+        actual = actual->sig;
+    }
+
+    if(actual == NULL){
+        printf("Venta no encontrada\n");
+        return;
+    }
+
+    printf("\nVenta:   %d\n", actual->num);
+    printf("Fecha:   %s\n", actual->fecha);
+    printf("Cliente: %s - %s\n\n", actual->cliente->cedula, actual->cliente->nombre);
+    mostrarDetalles(actual);
+}
+
+// 1 si el cliente tiene alguna venta, 0 si no
+int tieneCompras(ListaVentas *ventas, Cliente *cliente){
+
+    Venta *actual = ventas->inicio;
+
+    while(actual != NULL){
+        if(actual->cliente == cliente){
+            return 1;
+        }
+        actual = actual->sig;
+    }
+
+    return 0;
+}
+
+
+

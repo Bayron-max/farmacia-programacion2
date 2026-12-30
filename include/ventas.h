@@ -13,7 +13,7 @@ void agregarDetalle(Venta *venta, DetalleVenta *nuevo);
 
 void agregarVenta(ListaVentas *ventas, Venta *nueva);
 
-//Descontar stock ====================================
+//Descontar stock
 
 int cantidadEnVenta(Venta *venta, Lote *lote);
 
@@ -25,5 +25,14 @@ void confirmarVenta(ListaVentas *ventas, Venta *venta);
 
 void liberarVenta(Venta *venta);
 
+//Mostrar, vender y consultar
+
+void mostrarDetalles(Venta *venta);
+
+void registrarVenta(ListaVentas *ventas, Medicamento *raiz, Cliente *cliente, char fecha[]);
+
+void consultarVenta(ListaVentas *ventas);
+
+int tieneCompras(ListaVentas *ventas, Cliente *cliente);
 
 #endif

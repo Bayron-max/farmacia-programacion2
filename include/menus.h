@@ -5,11 +5,13 @@
 
 //PROTOTIPOS:
 
-Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola);
+/*ANTES: Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola);*/
+Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola, ListaVentas *ventas);
 
 Medicamento *menuMedicamentos(Medicamento *raiz, Proveedor *listaProveedores);
 
-void menuAtencion(ColaAtencion *cola, Cliente *raiz);
+/*Antes: void menuAtencion(ColaAtencion *cola, Cliente *raiz);*/
+void menuAtencion(ColaAtencion *cola, Cliente *raiz, ListaVentas *ventas, Medicamento *raizMedicamento);
 
 Proveedor *menuProveedores(Proveedor *lista);
 

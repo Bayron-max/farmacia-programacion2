@@ -7,9 +7,11 @@
 #include "../include/medicamentos.h"
 #include "../include/proveedores.h"
 #include "../include/lotes.h"
+#include "../include/ventas.h"
 
 // Submenu de clientes
-Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola){
+/*ANTES: Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola);*/
+Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola, ListaVentas *ventas){
 
     int opcion;
 
@@ -113,7 +115,14 @@ Cliente *menuClientes(Cliente *raiz, ColaAtencion *cola){
                     pausa();
                     clean();
                 }
-                //3. Si no esta en la cola se elimina del ABB
+                //3. Si tiene compras no se borra, queda inactivo
+                else if(tieneCompras(ventas, encontrado) == 1){
+                    encontrado->estado = 0;
+                    printf("Tiene compras registradas, queda Inactivo\n");
+                    pausa();
+                    clean();
+                }
+                //4. Si no, se elimina del ABB
                 else{
                     raiz = eliminarCliente(raiz, cedula);
                     clean();
@@ -280,7 +289,8 @@ Medicamento *menuMedicamentos(Medicamento *raiz, Proveedor *listaProveedores){
 }
 
 // Submenu de atencion
-void menuAtencion(ColaAtencion *cola, Cliente *raiz){
+/*ANTES: void menuAtencion(ColaAtencion *cola, Cliente *raiz) */
+void menuAtencion(ColaAtencion *cola, Cliente *raiz, ListaVentas *ventas, Medicamento *raizMedicamento){
 
     int opcion;
 
@@ -341,24 +351,26 @@ void menuAtencion(ColaAtencion *cola, Cliente *raiz){
 
                 if(cola->inicio != NULL){
 
-                    // repite hasta que ingrese 1 o 0
+                    // repite hasta que ingrese 0, 1 o 2
                     do{
-                        printf("Desea atenderlo? 1.Si | 0.No: ");
+                        printf("\n1. Vender\n");
+                        printf("2. Atender sin compra\n");
+                        printf("0. Dejar en la fila\n");
+                        printf("Ingrese la opcion: ");
+
                         if(scanf(" %d", &respuesta) != 1){
                             scanf("%*[^\n]");
                             respuesta = -1;
                         }
-
-                        if(respuesta != 0 && respuesta != 1){
-                            printf("Opcion no valida.\n");
-                        }
-                    }while(respuesta != 0 && respuesta != 1);
+                    }while(respuesta < 0 || respuesta > 2);
 
                     if(respuesta == 1){
-                        printf("Cliente con turno %d fue atendido correctamente.\n\n", cola->inicio->num);
+                        // la venta usa el cliente y la fecha del turno
+                        registrarVenta(ventas, raizMedicamento, cola->inicio->cliente, cola->inicio->fecha);
                         atender(cola);
-                    }else{
-                        printf("Regresando al menu...\n\n");
+                    }else if(respuesta == 2){
+                        atender(cola);
+                        printf("Turno atendido sin compra.\n");
                     }
                 }
 

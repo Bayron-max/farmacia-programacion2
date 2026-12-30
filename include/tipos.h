@@ -117,4 +117,13 @@ typedef struct ListaVentas{
 
 }ListaVentas;
 
+/*================================================================================*/
+
+// Historial: pila de compras de cada cliente
+//cliente->historial -> [Venta 3] -> [Venta 1] -> NULL
+
+
+
+
+
 #endif
